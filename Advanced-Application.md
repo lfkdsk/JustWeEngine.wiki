@@ -2,6 +2,7 @@
 * [7.使用网络](#7使用网络)  
 * [8.使用状态机精灵](#8使用状态机精灵)  
 * [9.CrashHandler崩溃守护](#9CrashHandler崩溃守护)
+* [10.使用蓝牙](#10使用蓝牙)
 
 ### 7.使用网络
 网络的使用可参考[JustWe-WebServer](https://github.com/lfkdsk/JustWe-WebServer)中的介绍。
@@ -73,3 +74,5 @@ CrashHandler可以自动保存机型和异常日志，以便让开发者找到�
     });    
 
 ```
+
+### 10.使用蓝牙
