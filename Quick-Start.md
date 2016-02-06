@@ -12,7 +12,10 @@
 * [3.物体分组碰撞检测和死亡判定](#3物体分组碰撞检测和死亡判定)
 * [4.屏幕扫描模式](#4屏幕扫描模式)
 * [5.工具类](#5工具类)
-* [6.音频系统](#6音频系统)
+* [6.音频系统](#6音频系统)  
+	* [6.1播放短音效](#61播放短音效)
+	* [6.2播放音频](#62播放音频)
+	* [6.3通过短音效编曲](#63通过短音效编曲)
 
 ### 1.基础功能
 #### 1.1继承引擎核心类： 
@@ -382,5 +385,67 @@ BaseButtonAnimation是BaseButton的动画类继承了BaseAnim的动画基类，�
    * `SpUtils` Sp简化工具类（`可存储list和map`）
    * `ValidatorsUtils` 正则表达式处理类  
 
-### 6.音频系统
-`可在引擎内进行编曲的音频系统，敬请期待!`
+### 6.音频系统  
+#### 6.1播放短音效 
+播放短音效，首先初始化`SoundManager`用以加载音效。  
+``` java
+
+	// 接收实例和Manager的尺寸
+    SoundManager manager = new SoundManager(this, 5);
+    // 从assets加载音频 同时加载路径也会作为音效名进行存储
+	manager.addSound("mic/open.mid");
+	// 通过加载名进行播放
+	manager.play("mic/open.mid");
+	
+	
+```
+
+完成以上步骤就可以播放了，当然尽量只向其中放置较短的音效，如背景音乐的长音频，请见播放音频。  
+
+``` java
+
+	public void removeSound(String musicName) // 移除
+	public void play(String musicName, float volume) // 播放 ＋ 音量
+	public boolean containSoundID(int soundID) // 判断音频是否存在
+	public int getSoundID(String soundName)  // 获取ID
+	...
+
+
+```  
+#### 6.2播放音频  
+播放音频适合例如背景音乐一样的音乐。  
+
+``` java  
+
+	// 传入两个参数 上下文和文件名
+	MusicPlayer player = new MusicPlayer(this, "mic/open.mp3");
+    player.play();
+
+```  
+以上的就能实现播放了，下面还有一些其他的方法。
+
+``` java  
+
+	public void dispose() // 清理
+	public void setLooping(boolean isLooping) // 是否循环
+	public void setVolume(float volume) // 设定音量
+	...
+	
+```  
+
+#### 6.3通过短音效编曲  
+从`SoundManager`中导入多段音频，快速播放达成音效的效果。
+
+``` java 
+
+    SoundManager manager = new SoundManager(this, 5);
+    manager.addSound("mic/1.mid");
+    manager.addSound("mic/2.mid");
+    SoundPlayer player = new SoundPlayer(manager, 500, 16);
+    player.addSound("mic/1.mid");
+    player.addSound("mic/2.mid");
+    ... 
+
+```
+
+使用`player.play();`进行播放。
